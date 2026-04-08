@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolsa Pro BLACK PREMIUM</title>
+
+<style>
+body{
+margin:0;
+font-family:sans-serif;
+background:#050505;
+color:#fff;
+overflow-x:hidden;
+}
+
+header{
+padding:20px;
+text-align:center;
+background:#000;
+position:sticky;
+top:0;
+z-index:10;
+border-bottom:1px solid #00ff88;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+nav a{
+color:#00ff88;
+cursor:pointer;
+font-weight:bold;
+}
+
+section{
+display:none;
+padding:40px;
+max-width:1100px;
+margin:auto;
+animation:fadeIn .5s ease;
+}
+
+.active{display:block;}
+
+.card{
+background:#0f0f0f;
+padding:20px;
+border-radius:15px;
+margin:20px 0;
+box-shadow:0 0 30px rgba(0,255,136,0.08);
+}
+
+button,input{
+padding:12px;
+border-radius:10px;
+border:none;
+margin-top:10px;
+}
+
+button{
+background:#00ff88;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{transform:scale(1.05);}
+
+/* ===== CURSO BLACK PREMIUM ===== */
+.book{
+display:flex;
+gap:20px;
+}
+
+.sidebar{
+width:240px;
+background:#0c0c0c;
+padding:15px;
+border-radius:15px;
+position:sticky;
+top:100px;
+height:fit-content;
+}
+
+.sidebar div{
+padding:10px;
+margin:6px 0;
+cursor:pointer;
+border-radius:8px;
+background:#151515;
+}
+
+.sidebar div:hover{background:#00ff8820;}
+
+.sidebar .activeChapter{
+background:#00ff88;
+color:#000;
+}
+
+.chapterBox{flex:1;}
+
+.chapter{
+background:#0f0f0f;
+padding:25px;
+border-radius:15px;
+animation:slideUp .5s ease;
+}
+
+.chapter h2{color:#00ff88;}
+
+.progressBar{
+height:8px;
+background:#222;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.progress{
+height:100%;
+width:0%;
+background:#00ff88;
+transition:.3s;
+}
+
+.controls{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
+</head>
+<body>
+
+<header>
+<h1>💰 Bolsa Pro BLACK PREMIUM</h1>
+<nav>
+<a onclick="showTab('home')">Home</a>
+<a onclick="showTab('ia')">IA</a>
+<a onclick="showTab('grafico')">Gráfico</a>
+<a onclick="showTab('livro')">Curso Black</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+<div class="card">
+<h2>🔥 BLACK PREMIUM INVEST</h2>
+<p>Plataforma completa do zero ao nível institucional.</p>
+</div>
+</section>
+
+<!-- IA -->
+<section id="ia">
+<div class="card">
+<h2>🤖 IA Financeira</h2>
+<input id="pergunta" placeholder="Pergunte algo...">
+<br>
+<button onclick="responderIA()">Perguntar</button>
+<p id="resposta"></p>
+</div>
+</section>
+
+<!-- GRAFICO -->
+<section id="grafico">
+<div class="card">
+<h2>📈 Mercado Real</h2>
+<div id="tradingview"></div>
+</div>
+</section>
+
+<!-- CURSO BLACK PREMIUM -->
+<section id="livro">
+<div class="book">
+
+<div class="sidebar">
+<div onclick="goChapter(0)" id="c0">Cap 1</div>
+<div onclick="goChapter(1)" id="c1">Cap 2</div>
+<div onclick="goChapter(2)" id="c2">Cap 3</div>
+<div onclick="goChapter(3)" id="c3">Cap 4</div>
+<div onclick="goChapter(4)" id="c4">MASTER</div>
+</div>
+
+<div class="chapterBox">
+<div class="progressBar"><div class="progress" id="progress"></div></div>
+
+<div class="chapter" id="ch0">
+<h2>📘 O que é a Bolsa (ZERO AO AVANÇADO)</h2>
+<p>
+A bolsa de valores é um ambiente onde empresas captam dinheiro vendendo ações.
+Investidores compram essas ações acreditando no crescimento da empresa.
+O preço varia conforme oferta e demanda.
+Quanto mais pessoas compram, mais o preço sobe.
+Quanto mais vendem, mais o preço cai.
+Você se torna sócio ao comprar ações.
+Empresas usam a bolsa para crescer.
+Investidores usam para multiplicar capital.
+O mercado é influenciado por notícias.
+Também por política e economia.
+Grandes fundos movem o preço.
+Investidor pequeno segue tendência.
+Liquidez é a facilidade de comprar/vender.
+Volatilidade é a variação do preço.
+Risco sempre existe.
+Retorno está ligado ao risco.
+O mercado nunca é previsível.
+Psicologia influencia muito decisões.
+Medo faz vender cedo.
+Ganância faz segurar demais.
+Disciplina é essencial.
+Estratégia vence emoção.
+Longo prazo é mais seguro.
+Curto prazo é mais arriscado.
+Diversificação reduz risco.
+Nunca invista sem estudar.
+Nunca siga hype.
+Nunca invista tudo em uma ação.
+Sempre pense como sócio.
+Grandes investidores pensam diferente.
+Warren Buffett é exemplo clássico.
+Ele compra valor, não hype.
+O mercado recompensa paciência.
+</p>
+</div>
+
+<div class="chapter" id="ch1">
+<h2>📗 Começando do Zero</h2>
+<p>
+Abra conta em corretora confiável.
+Deposite apenas o que pode perder.
+Comece pequeno sempre.
+Estude antes de investir.
+Entenda o básico de economia.
+Entenda juros compostos.
+Aprenda a ler gráfico.
+Aprenda candle.
+Aprenda suporte e resistência.
+Aprenda tendência.
+Nunca invista sem plano.
+Tenha meta clara.
+Evite emoção.
+Use simulação primeiro.
+Observe mercado diariamente.
+Leia notícias financeiras.
+Entenda inflação.
+Entenda Selic.
+Entenda dólar.
+Estude empresas sólidas.
+Evite promessas rápidas.
+Evite golpes.
+Evite “fique rico rápido”.
+Construa disciplina.
+Paciência gera lucro.
+Consistência vence sorte.
+
+(continua mentalidade profissional de mercado)
+Estratégia > emoção
+Controle de risco > lucro rápido
+</p>
+</div>
+
+<div class="chapter" id="ch2">
+<h2>📙 Tipos de Ativos</h2>
+<p>
+Ações representam empresas.
+FIIs são fundos imobiliários.
+ETFs são pacotes de ativos.
+Tesouro Direto é renda fixa.
+Criptos são altamente voláteis.
+Cada ativo tem risco diferente.
+Ações crescem no longo prazo.
+FIIs pagam renda mensal.
+ETFs diversificam automaticamente.
+Renda fixa é mais segura.
+Cripto é especulação.
+Diversificação é chave.
+Carteira equilibrada reduz risco.
+Não aposte tudo em um ativo.
+Entenda perfil investidor.
+Conservador prefere segurança.
+Arrojado aceita risco.
+Moderado equilibra ambos.
+Alocação correta importa mais que escolha única.
+</p>
+</div>
+
+<div class="chapter" id="ch3">
+<h2>📕 Análise Profunda</h2>
+<p>
+Analise balanço da empresa.
+Veja lucro líquido.
+Veja dívida.
+Veja crescimento.
+Veja setor.
+Veja concorrência.
+Veja gestão.
+Analise gráfico técnico.
+Veja tendência de alta.
+Veja tendência de baixa.
+Veja rompimentos.
+Evite comprar topo.
+Evite vender fundo.
+Use indicadores.
+RSI ajuda identificar excesso.
+Médias móveis mostram tendência.
+Volume confirma movimento.
+Notícias impactam preço.
+Sempre confirme antes de agir.
+</p>
+</div>
+
+<div class="chapter" id="ch4">
+<h2>👑 NÍVEL MASTER</h2>
+<p>
+Investidor master controla emoções.
+Ele pensa como instituição.
+Ele não reage ao medo.
+Ele não segue multidão.
+Ele compra valor real.
+Ele pensa no longo prazo.
+Ele reinveste lucros.
+Ele aceita perdas pequenas.
+Ele evita perdas grandes.
+Ele domina risco.
+Ele tem estratégia fixa.
+Ele não improvisa.
+Ele é consistente.
+Ele é disciplinado.
+Ele é paciente.
+Ele entende ciclos.
+Ele sobrevive ao mercado.
+Ele vence no tempo.
+</p>
+</div>
+
+<div class="controls">
+<button onclick="prevChapter()">⬅ Voltar</button>
+<button onclick="nextChapter()">Próximo ➜</button>
+</div>
+
+</div>
+</div>
+</section>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+
+let current=0;
+const total=5;
+
+function showTab(tab){
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(tab).classList.add('active');
+ if(tab==='livro') render();
+}
+
+function render(){
+ for(let i=0;i<total;i++){
+  let ch=document.getElementById('ch'+i);
+  let btn=document.getElementById('c'+i);
+  if(ch) ch.style.display=(i===current?'block':'none');
+  if(btn) btn.classList.toggle('activeChapter',i===current);
+ }
+ document.getElementById('progress').style.width=(current/(total-1))*100+'%';
+}
+
+function nextChapter(){if(current<total-1){current++;render();}}
+function prevChapter(){if(current>0){current--;render();}}
+function goChapter(i){current=i;render();}
+
+function responderIA(){
+ let p=document.getElementById('pergunta').value.toLowerCase();
+ let r="Estude mais antes de investir.";
+ if(p.includes("petr4")) r="PETR4 depende do petróleo.";
+ if(p.includes("vale")) r="VALE3 depende do minério.";
+ document.getElementById('resposta').innerText=r;
+}
+
+new TradingView.widget({
+ width:"100%",
+ height:400,
+ symbol:"BMFBOVESPA:PETR4",
+ interval:"D",
+ theme:"dark",
+ container_id:"tradingview"
+});
+
+</script>
+</body>
+</html>
